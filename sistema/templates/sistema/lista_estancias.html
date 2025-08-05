@@ -1,0 +1,28 @@
+{% extends 'sistema/base.html' %}
+
+{% block content %}
+<h2>📋 Lista de Estancias Registradas</h2>
+
+    <table class="pastel-table">
+        <thead>
+            <tr>
+                <th>Mascota</th>
+                <th>Fecha de Inicio</th>
+                <th>Fecha de Fin</th>
+                <th>Turno</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for estancia in estancias %}
+                <tr>
+                    <td>{{ estancia.mascota.nombre }}</td>
+                    <td>{{ estancia.fecha_inicio|date:"d/m/Y" }}</td>
+                    <td>{{ estancia.fecha_fin|date:"d/m/Y" }}</td>
+                    <td>{{ estancia.turno.nombre }}</td>
+                        </tr>
+            {% empty %}
+                <tr><td colspan="4">No hay estancias registradas.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

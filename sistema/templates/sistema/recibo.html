@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recibo</title>
+    <style>
+        body {
+            width: 58mm;
+            font-family: monospace;
+            font-size: 12px;
+            margin: 0;
+            padding: 5px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px dashed #000;
+            margin: 5px 0;
+        }
+
+        .recibo {
+            white-space: pre-wrap;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body onload="window.print()">
+    <div class="center bold">Moonlight Pet House</div>
+    <div class="center">-------------------------------</div>
+    <div class="recibo">
+FOLIO: {{ pago.folio }}  
+FECHA: {{ pago.fecha_pago|date:"d/m/Y H:i" }}  
+
+    </div>
+    <hr>
+    <div class="recibo">
+        <strong>Detalles del Pago:</strong>
+Mascota: {{ pago.mascota.nombre }}  
+Dueño: {{ pago.mascota.perfil.usuario.first_name }} {{ pago.mascota.perfil.usuario.last_name }}  
+Servicio: {{ pago.tipo_pago }}  
+Precio: ${{ pago.cantidad }}
+
+
+    </div>
+    <hr>
+    <div class="center">¡Gracias por su preferencia!</div>
+</body>
+</html>

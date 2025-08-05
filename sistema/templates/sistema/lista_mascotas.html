@@ -1,0 +1,146 @@
+{% extends 'sistema/base.html' %}
+
+{% block content %}
+<div class="lista-mascotas">
+  <h2>Lista de Mascotas</h2>
+
+  <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1.1rem;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    th {
+        background-color: #e6f0f8;
+        color: #333;
+    }
+
+    .acciones a {
+        margin: 4px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.95rem;
+        display: inline-block;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .pdf {
+        background-color: #d0e6f7;
+        color: #2c3e50;
+    }
+
+    .pdf:hover {
+        background-color: #bad8f0;
+    }
+
+    .excel {
+        background-color: #d8f2e0;
+        color: #2e6652;
+    }
+
+    .excel:hover {
+        background-color: #c0e8ce;
+    }
+
+    .recibo {
+        background-color: #e0e0f8;
+        color: #3a3a6e;
+    }
+
+    .recibo:hover {
+        background-color: #cfcff0;
+    }
+
+    .editar {
+        background-color: #e6f7f7;
+        color: #3c5c6c;
+    }
+
+    .editar:hover {
+        background-color: #d2f0f0;
+    }
+
+    .eliminar {
+        background-color: #f8dede;
+        color: #6b1e1e;
+    }
+
+    .eliminar:hover {
+        background-color: #f3c5c5;
+    }
+  </style>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Especie</th>
+        <th>Raza</th>
+        <th>Dueño</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for mascota in mascotas %}
+      <tr>
+        <td>{{ mascota.nombre }}</td>
+        <td>{{ mascota.especie }}</td>
+        <td>{{ mascota.raza }}</td>
+        <td>
+            {% if mascota.perfil %}
+                {{ mascota.perfil.usuario.first_name }} {{ mascota.perfil.usuario.last_name }}
+            {% else %}
+                No asignado
+            {% endif %}
+            </td>
+            <td>
+            {% if mascota.perfil and mascota.perfil.telefono %}
+                {{ mascota.perfil.telefono }}
+            {% else %}
+                Sin teléfono
+            {% endif %}
+        </td>
+        <td>
+          <div class="acciones">
+            <a class="btn-accion pdf" href="{% url 'exportar_pdf_historial' mascota.id %}" target="_blank" title="Exportar PDF">📄 PDF</a>
+            <a class="btn-accion excel" href="{% url 'exportar_excel_historial' mascota.id %}" target="_blank" title="Exportar Excel">📊 Excel</a>
+            <a class="btn-accion recibo" href="{% url 'recibo_pago' mascota.id %}" target="_blank" title="Imprimir Recibo">🧾 Recibo</a>
+            {% if user.is_superuser %}
+            <a class="btn-accion editar" href="{% url 'editar_mascota' mascota.id %}" title="Editar Mascota">✏️ Editar</a>
+            <a class="btn-accion eliminar" href="{% url 'eliminar_mascota' mascota.id %}" title="Eliminar Mascota">🗑️ Eliminar</a>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6">No se encontraron resultados.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="paginacion" style="margin-top: 20px; text-align: center;">
+    {% if mascotas.has_previous %}
+      <a href="?q={{ query }}&page={{ mascotas.previous_page_number }}">⬅ Anterior</a>
+    {% endif %}
+
+    <span style="margin: 0 10px;">Página {{ mascotas.number }} de {{ mascotas.paginator.num_pages }}</span>
+
+    {% if mascotas.has_next %}
+      <a href="?q={{ query }}&page={{ mascotas.next_page_number }}">Siguiente ➡</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

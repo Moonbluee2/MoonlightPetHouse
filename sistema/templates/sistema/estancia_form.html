@@ -1,0 +1,29 @@
+{% extends 'sistema/base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="card pastel-card">
+    <h3>Registrar estancia</h3>
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Mascota:</label>
+        {{ form.mascota|add_class:"pastel-input" }}
+
+        <label>Fecha de inicio:</label>
+        {{ form.fecha_inicio|add_class:"pastel-input" }}
+
+        <label>Fecha de fin:</label>
+        {{ form.fecha_fin|add_class:"pastel-input" }}
+
+        <label>Turno:</label>
+        {{ form.turno|add_class:"pastel-select" }}
+
+        <button type="submit" class="btn-registrar">Registrar estancia</button>
+    </form>
+</div>
+
+<div class="card pastel-card">
+    <a href="{% url 'lista_estancias' %}" class="btn-ver-estancias">Ver estancias registradas</a>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'sistema/base.html' %}
+{% block content %}
+<h2>📦 Gastos por Categoría</h2>
+<div class="gasto-cards">
+  {% for nombre, total in gastos.items %}
+    <div class="card pastel-card">
+      <h3>{{ nombre }}</h3>
+      <p>Total: ${{ total }}</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

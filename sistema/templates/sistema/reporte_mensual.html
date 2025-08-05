@@ -1,0 +1,68 @@
+{% extends 'sistema/base.html' %}
+{% load humanize %}
+
+{% block content %}
+<h2>📈 Reporte de Ingresos Mensuales</h2>
+<p style="color:#555;">Suma total de pagos recibidos por mes.</p>
+
+<div class="card">
+    <h3>💰 Pagos por Mes</h3>
+    {% if pagos_mensuales %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Mes</th>
+                    <th scope="col">Total Ingresos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mes, total in pagos_mensuales.items %}
+                    <tr>
+                        <td>{{ mes }}</td>
+                        <td>${{ total|floatformat:2|intcomma }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay pagos registrados este año.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>📊 Gráfica de Ingresos</h3>
+    <canvas id="graficaIngresos" width="400" height="200"></canvas>
+</div>
+
+<a href="{% url 'dashboard' %}" class="btn-volver">← Volver al Panel</a>
+
+<!-- Script de Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('graficaIngresos').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ meses|safe }},
+            datasets: [{
+                label: 'Ingresos Mensuales (MXN)',
+                data: {{ totales|safe }},
+                backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: value => '$' + value.toLocaleString()
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

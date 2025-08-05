@@ -1,0 +1,18 @@
+{% extends 'sistema/base.html' %}
+{% block content %}
+<h2>⚠️ Alertas de Presupuesto</h2>
+<ul>
+  {% if gasto_comida > presupuesto_comida %}
+    <li style="color:red;">Has excedido el presupuesto de comida</li>
+  {% endif %}
+  {% if gasto_veterinario > presupuesto_veterinario %}
+    <li style="color:red;">Has excedido el presupuesto de veterinario</li>
+  {% endif %}
+  {% if gasto_sueldos > presupuesto_sueldos %}
+    <li style="color:red;">Has excedido el presupuesto de sueldos</li>
+  {% endif %}
+  {% if gasto_limpieza > presupuesto_limpieza %}
+    <li style="color:red;">Has excedido el presupuesto de limpieza</li>
+  {% endif %}
+</ul>
+{% endblock %}

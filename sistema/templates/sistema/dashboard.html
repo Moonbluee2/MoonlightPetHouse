@@ -1,0 +1,121 @@
+{% extends 'sistema/base.html' %}
+{% load custom_tags %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<h2>🌙 Bienvenido/a, {{ user.username }}</h2>
+<p style="font-size:1rem; color:#555;">Guardería de mascotas diurna y nocturna — acceso interno para personal autorizado</p>
+
+<div class="dashboard-grid">
+
+    <!-- Turno actual -->
+    <div class="card card-horario">
+        <h3>🕒 Turno Actual</h3>
+        <p>{% if turno_actual == 'dia' %}Turno de Día{% else %}Turno Nocturno{% endif %}</p>
+        <p>Desde: {{ hora_inicio|time:"H:i" }} - Hasta: {{ hora_fin|time:"H:i" }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Mascotas del mes {{ mes_actual|date:"F Y" }}</h2>
+
+        <ul>
+            {% for mascota in mascotas_mes %}
+                <li>
+                <strong>{{ mascota.nombre }}</strong> - ingresó el {{ mascota.fecha_ingreso|date:"d/m/Y" }}
+                </li>
+            {% empty %}
+                <li>No hubo ingresos este mes 🐾</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Formulario para horario de estancia -->
+    <div class="card">
+        <h3>Formulario de estancia</h3>
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Mascota:</label>
+            <input type="text" name="mascota" required class="pastel-input" placeholder="Nombre de la mascota">
+
+            <label>Fecha de inicio:</label>
+            <input type="datetime-local" name="fecha_inicio" required class="pastel-input">
+
+            <label>Fecha de fin:</label>
+            <input type="datetime-local" name="fecha_fin" required class="pastel-input">
+
+            <label>Turno:</label>
+            <select name="turno" required class="pastel-select">
+                <option value="día">Día</option>
+                <option value="noche">Noche</option>
+            </select>
+
+            <button type="submit" class="btn-registrar">Registrar estancia</button>
+        </form>
+    </div>
+
+    <!-- Total mascotas -->
+    <div class="card">
+        <p>🐾 Total mascotas disponibles: {{ todas_mascotas|length }}</p>
+    </div>
+
+    <!-- Estancias registradas -->
+    <div class="card">
+        <h3>📅 Estancias registradas</h3>
+
+        {% if estancias %}
+            <table style="width: 100%; font-size: 0.95rem; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th style="border-bottom: 1px solid #ccc;">Mascota</th>
+                        <th style="border-bottom: 1px solid #ccc;">Inicio</th>
+                        <th style="border-bottom: 1px solid #ccc;">Fin</th>
+                        <th style="border-bottom: 1px solid #ccc;">Turno</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for estancia in estancias %}
+                    <tr>
+                        <td>{{ estancia.mascota }}</td>
+                        <td>{{ estancia.fecha_inicio|date:"d/m/Y H:i" }}</td>
+                        <td>{{ estancia.fecha_fin|date:"d/m/Y H:i" }}</td>
+                        <td>{{ estancia.turno }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No hay estancias registradas aún 🐾</p>
+        {% endif %}
+        <a href="{% url 'lista_estancias' %}" class="btn-ver-estancias" style="margin-top: 10px; display: inline-block;">Ver todas las estancias</a>
+    </div>
+
+    <!-- Reportes -->
+    <div class="card">
+        <h3>📋 Reportes Internos</h3>
+        <ul>
+            <li><a href="{% url 'reporte_mensual' %}">Ingresos Mensuales</a></li>
+        </ul>
+    </div>
+
+    <!-- Perfil -->
+    <div class="card card-perfil">
+        <h3>👤 Perfil Personal</h3>
+        <a href="{% url 'editar_perfil' %}">Editar número de teléfono</a>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const formulario = document.querySelector('form[action="{% url 'registrar_estancia' %}"]');
+        formulario.addEventListener('submit', function () {
+            setTimeout(() => {
+                formulario.reset();
+            }, 200);
+        });
+    });
+</script>
+{% endblock %}

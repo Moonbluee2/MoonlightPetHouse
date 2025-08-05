@@ -1,0 +1,36 @@
+{% extends 'sistema/base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="overflow-x:auto;">
+    <h2>Lista de Mascotas</h2>
+    <table style="width: 100%; border-collapse: collapse; min-width: 900px;">
+        <thead style="background-color: #f0f0f0;">
+            <tr>
+                <th style="padding: 8px; border: 1px solid #ccc;">Nombre</th>
+                <th style="padding: 8px; border: 1px solid #ccc;">Especie</th>
+                <th style="padding: 8px; border: 1px solid #ccc;">Raza</th>
+                <th style="padding: 8px; border: 1px solid #ccc;">Fecha de nacimiento</th>
+                <th style="padding: 8px; border: 1px solid #ccc;">Sexo</th>
+                <th style="padding: 8px; border: 1px solid #ccc;">Grupo</th>
+                <th style="padding: 8px; border: 1px solid #ccc;">Dueño</th>
+                <th style="padding: 8px; border: 1px solid #ccc;">Teléfono</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mascota in mascotas %}
+            <tr>
+                <td style="padding: 8px; border: 1px solid #ccc;">{{ mascota.nombre }}</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">{{ mascota.especie }}</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">{{ mascota.raza }}</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">{{ mascota.fecha_nacimiento }}</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">{{ mascota.get_sexo_display }}</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">{{ mascota.grupo.nombre }}</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">{{ mascota.dueño_nombre }} {{ mascota.dueño_apellido }}</td>
+                <td style="padding: 8px; border: 1px solid #ccc;">{{ mascota.dueño_tel }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

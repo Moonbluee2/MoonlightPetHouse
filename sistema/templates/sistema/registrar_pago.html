@@ -1,0 +1,31 @@
+{% extends 'sistema/base.html' %}
+{% load static %}
+
+{% block content %}
+  <div class="pago-form-container">
+    <h2>Registrar Pago</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-guardar">Guardar Pago</button>
+
+      {% if pago %}
+        <div class="mensaje exito">
+          <p>✅ Pago registrado correctamente. <strong>Folio:</strong> {{ pago.id }}</p>
+          
+          {% if pago.mascota %}
+            <a href="{% url 'recibo_pago' pago.mascota.id %}" target="_blank" class="boton-imprimir">
+              🖨️ Imprimir Recibo
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if form.errors %}
+        <div class="mensaje error">
+          <p>❌ Error al registrar el pago. Por favor, corrige los errores.</p>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+{% endblock %}
